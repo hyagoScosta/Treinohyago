@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meu treino semanal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Meu treino semanal</h1>
+    <div class="header-actions">
+      <button id="add-day-btn" class="btn">+ Nova Categoria</button>
+      <button id="reset-btn" class="btn ghost">Redefinir</button>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <p class="hint">Clique em "<strong>+ Nova Categoria</strong>" para adicionar um dia/categoria (ex: Peito, Costas). Cada categoria tem sua própria lista de exercícios.</p>
+    <div id="days-container" class="days-grid"></div>
+  </main>
+
+  <template id="day-template">
+    <section class="day-card">
+      <div class="day-header">
+        <input class="day-title" value="Nova Categoria" />
+        <div class="day-controls">
+          <button class="btn small add-exercise">Adicionar exercício</button>
+          <button class="btn small rename-day">Salvar</button>
+          <button class="btn small danger delete-day">Excluir</button>
+        </div>
+      </div>
+      <div class="exercise-list"></div>
+      <div class="add-exercise-row hidden">
+        <input class="input exercise-name" placeholder="Nome do exercício" />
+        <input class="input sets" placeholder="Séries (ex: 3)" inputmode="numeric" />
+        <input class="input reps" placeholder="Repetições (ex: 12-15)" />
+        <button class="btn add-exercise-confirm">Adicionar</button>
+        <button class="btn ghost add-exercise-cancel">Cancelar</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="exercise-template">
+    <div class="exercise-item">
+      <div class="exercise-main">
+        <div class="exercise-info">
+          <div class="exercise-name display"></div>
+          <div class="exercise-meta display"></div>
+        </div>
+        <div class="exercise-actions">
+          <button class="btn tiny edit-exercise">Editar</button>
+          <button class="btn tiny danger delete-exercise">Excluir</button>
+        </div>
+      </div>
+
+      <div class="exercise-edit hidden">
+        <input class="input edit-name" />
+        <input class="input edit-sets" inputmode="numeric" />
+        <input class="input edit-reps" />
+        <button class="btn save-edit">Salvar</button>
+        <button class="btn ghost cancel-edit">Cancelar</button>
+      </div>
+    </div>
+  </template>
+
+  <footer class="footer">
+    <small>Dados salvos localmente no seu navegador.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
